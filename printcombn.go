@@ -2,30 +2,28 @@ package piscine
 
 import "github.com/01-edu/z01"
 
-var first = true
-
-func PrintCombN(n int) {
-	first = true
-	arr := make([]rune, n)
-	generate(arr, 0, n, '0')
-}
-
-func generate(arr []rune, index int, n int, start rune) {
-	if index == n {
-		if !first {
+func printCombs(digits string, combo []int, start int, n int, first *bool) {
+	if len(combo) == n {
+		if !*first {
 			z01.PrintRune(',')
 			z01.PrintRune(' ')
 		}
-		first = false
-
-		for i := 0; i < n; i++ {
-			z01.PrintRune(arr[i])
+		*first = false
+		for _, d := range combo {
+			z01.PrintRune([]rune(digits)[d])
 		}
 		return
 	}
-
-	for c := start; c <= '9'; c++ {
-		arr[index] = c
-		generate(arr, index+1, n, c+1)
+	for i := start; i <= 9-(n-len(combo))+1; i++ {
+		combo = append(combo, i)
+		printCombs(digits, combo, i+1, n, first)
+		combo = combo[:len(combo)-1]
 	}
+}
+
+func PrintCombN(n int) {
+	digits := "0123456789"
+	first := true
+	printCombs(digits, []int{}, 0, n, &first)
+	z01.PrintRune('\n')
 }
