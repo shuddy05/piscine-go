@@ -31,5 +31,5 @@ func main() {
 		}
 	}
 
-	fmt.Print(result.String())
+	fmt.Println(result.String())
 }
