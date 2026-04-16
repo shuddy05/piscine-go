@@ -3,35 +3,54 @@ package piscine
 import "github.com/01-edu/z01"
 
 func PrintNbrBase(nbr int, base string) {
+	// validate base
 	if len(base) < 2 {
 		z01.PrintRune('N')
 		z01.PrintRune('V')
 		return
 	}
-	seen := make(map[rune]bool)
-	for _, r := range base {
-		if r == '+' || r == '-' || seen[r] {
+	for i, r := range base {
+		if r == '+' || r == '-' {
 			z01.PrintRune('N')
 			z01.PrintRune('V')
 			return
 		}
-		seen[r] = true
+		for j, r2 := range base {
+			if i != j && r == r2 {
+				z01.PrintRune('N')
+				z01.PrintRune('V')
+				return
+			}
+		}
 	}
 
-	b := len(base)
-
+	// handle negative
 	if nbr < 0 {
 		z01.PrintRune('-')
-		// avoid overflow by working with negative remainders
-		if nbr/b != 0 {
-			PrintNbrBase(nbr/b, base)
-		}
-		z01.PrintRune(rune(base[-(nbr % b)]))
+	}
+
+	baseLen := len(base)
+	var digits [64]rune
+	count := 0
+
+	// use negative arithmetic throughout to avoid overflow
+	if nbr == 0 {
+		z01.PrintRune(rune(base[0]))
 		return
 	}
 
-	if nbr/b != 0 {
-		PrintNbrBase(nbr/b, base)
+	for nbr != 0 {
+		rem := nbr % baseLen
+		if rem > 0 {
+			rem = -rem
+		}
+		digits[count] = rune(base[-rem])
+		count++
+		nbr /= baseLen
 	}
-	z01.PrintRune(rune(base[nbr%b]))
+
+	// print in reverse
+	for i := count - 1; i >= 0; i-- {
+		z01.PrintRune(digits[i])
+	}
 }
