@@ -6,56 +6,44 @@ import (
 	"github.com/01-edu/z01"
 )
 
-func isNumber(s string) bool {
-	if len(s) == 0 {
-		return false
-	}
-	for _, ch := range s {
-		if ch < '0' || ch > '9' {
-			return false
-		}
-	}
-	return true
-}
-
-func atoi(s string) int {
-	n := 0
-	for _, ch := range s {
-		n = n*10 + int(ch-'0')
-	}
-	return n
-}
-
 func main() {
+	if len(os.Args) < 2 {
+		return
+	}
+
 	args := os.Args[1:]
+	isUpper := false
 
-	upper := false
-	start := 0
-
-	if len(args) > 0 && args[0] == "--upper" {
-		upper = true
-		start = 1
+	if args[0] == "--upper" {
+		isUpper = true
+		args = args[1:]
 	}
 
-	for i := start; i < len(args); i++ {
-		if !isNumber(args[i]) {
-			z01.PrintRune(' ')
-			continue
-		}
-
-		n := atoi(args[i])
-
-		if n < 1 || n > 26 {
-			z01.PrintRune(' ')
-			continue
-		}
-
-		ch := rune('a' + n - 1)
-
-		if upper {
-			ch = ch - 32
-		}
-
-		z01.PrintRune(ch)
+	if len(args) == 0 {
+		return
 	}
+
+	for _, arg := range args {
+		n := 0
+		valid := true
+
+		for _, r := range arg {
+			if r < '0' || r > '9' {
+				valid = false
+			}
+			n = n*10 + int(r-'0')
+		}
+
+		if valid && n >= 1 && n <= 26 {
+			if isUpper {
+				z01.PrintRune(rune('A' + n - 1))
+			} else {
+				z01.PrintRune(rune('a' + n - 1))
+			}
+		} else {
+			z01.PrintRune(' ')
+		}
+	}
+
+	z01.PrintRune('\n')
 }
