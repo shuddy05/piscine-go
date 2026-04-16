@@ -1,58 +1,51 @@
 package main
 
 import (
+	"fmt"
 	"os"
-
-	"github.com/01-edu/z01"
 )
 
-func isVowel(r rune) bool {
-	return r == 'a' || r == 'e' || r == 'i' || r == 'o' || r == 'u' ||
-		r == 'A' || r == 'E' || r == 'I' || r == 'O' || r == 'U'
-}
-
 func main() {
-	args := os.Args[1:]
-
-	if len(args) == 0 {
-		z01.PrintRune('\n')
+	if len(os.Args) < 2 {
+		help()
 		return
 	}
 
-	// 1. Build the master string
-	var r []rune
-	for i, arg := range args {
-		for _, char := range arg {
-			r = append(r, char)
-		}
-		if i < len(args)-1 {
-			r = append(r, ' ')
+	var insert, str string
+	var order bool
+
+	// Single-pass parsing: evaluate everything in one go
+	for _, arg := range os.Args[1:] {
+		if arg == "-h" || arg == "--help" {
+			help()
+			return
+		} else if arg == "-o" || arg == "--order" {
+			order = true
+		} else if len(arg) >= 9 && arg[:9] == "--insert=" {
+			insert = arg[9:]
+		} else if len(arg) >= 3 && arg[:3] == "-i=" {
+			insert = arg[3:]
+		} else {
+			str = arg
 		}
 	}
 
-	// 2. The Hacker's Way: Two-Pointer In-Place Swap
-	left, right := 0, len(r)-1
+	r := []rune(str + insert)
 
-	for left < right {
-		// Move left pointer forward until it hits a vowel
-		for left < right && !isVowel(r[left]) {
-			left++
-		}
-		// Move right pointer backward until it hits a vowel
-		for left < right && !isVowel(r[right]) {
-			right--
-		}
-		// Swap them instantly and move both inward
-		if left < right {
-			r[left], r[right] = r[right], r[left]
-			left++
-			right--
+	if order {
+		for i := 0; i < len(r); i++ {
+			for j := i + 1; j < len(r); j++ {
+				if r[i] > r[j] {
+					r[i], r[j] = r[j], r[i]
+				}
+			}
 		}
 	}
 
-	// 3. Print
-	for _, char := range r {
-		z01.PrintRune(char)
-	}
-	z01.PrintRune('\n')
+	fmt.Println(string(r))
+}
+
+func help() {
+	// A single, memory-efficient print statement using escape characters
+	fmt.Print("--insert\n  -i\n\t This flag inserts the string into the string passed as argument.\n--order\n  -o\n\t This flag will behave like a boolean, if it is called it will order the argument.\n")
 }
