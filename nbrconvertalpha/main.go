@@ -10,7 +10,6 @@ func isNumber(s string) bool {
 	if len(s) == 0 {
 		return false
 	}
-
 	for _, ch := range s {
 		if ch < '0' || ch > '9' {
 			return false
@@ -32,10 +31,14 @@ func main() {
 	upper := false
 	start := 0
 
-	// check flag
 	if len(args) > 0 && args[0] == "--upper" {
 		upper = true
 		start = 1
+	}
+
+	// IMPORTANT: if no args → print nothing
+	if len(args) == 0 || (len(args) == 1 && upper) {
+		return
 	}
 
 	for i := start; i < len(args); i++ {
@@ -59,6 +62,4 @@ func main() {
 
 		z01.PrintRune(char)
 	}
-
-	z01.PrintRune('\n')
 }
