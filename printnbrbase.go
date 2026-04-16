@@ -1,3 +1,7 @@
+package piscine
+
+import "github.com/01-edu/z01"
+
 func PrintNbrBase(nbr int, base string) {
 	if len(base) < 2 {
 		z01.PrintRune('N')
@@ -22,7 +26,7 @@ func PrintNbrBase(nbr int, base string) {
 		if nbr/b != 0 {
 			PrintNbrBase(nbr/b, base)
 		}
-		z01.PrintRune(rune(base[-(nbr%b)]))
+		z01.PrintRune(rune(base[-(nbr % b)]))
 		return
 	}
 
