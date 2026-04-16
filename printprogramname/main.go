@@ -9,7 +9,6 @@ import (
 func main() {
 	name := os.Args[0]
 
-	// Find last '/' and cut everything before it
 	lastSlash := -1
 	for i := 0; i < len(name); i++ {
 		if name[i] == '/' {
@@ -17,9 +16,9 @@ func main() {
 		}
 	}
 
-	// Print only the name after the last '/'
-	for i := lastSlash + 1; i < len(name); i++ {
-		z01.PrintRune(rune(name[i]))
+	// Use range to correctly handle runes
+	for _, ch := range name[lastSlash+1:] {
+		z01.PrintRune(ch)
 	}
 
 	z01.PrintRune('\n')
