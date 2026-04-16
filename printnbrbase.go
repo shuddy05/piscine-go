@@ -1,9 +1,4 @@
-package piscine
-
-import "github.com/01-edu/z01"
-
 func PrintNbrBase(nbr int, base string) {
-	// Validate base
 	if len(base) < 2 {
 		z01.PrintRune('N')
 		z01.PrintRune('V')
@@ -19,18 +14,20 @@ func PrintNbrBase(nbr int, base string) {
 		seen[r] = true
 	}
 
-	// Handle negative
+	b := len(base)
+
 	if nbr < 0 {
 		z01.PrintRune('-')
-		nbr = -nbr
-	}
-
-	// Convert and print
-	b := len(base)
-	if nbr < b {
-		z01.PrintRune(rune(base[nbr]))
+		// avoid overflow by working with negative remainders
+		if nbr/b != 0 {
+			PrintNbrBase(nbr/b, base)
+		}
+		z01.PrintRune(rune(base[-(nbr%b)]))
 		return
 	}
-	PrintNbrBase(nbr/b, base)
+
+	if nbr/b != 0 {
+		PrintNbrBase(nbr/b, base)
+	}
 	z01.PrintRune(rune(base[nbr%b]))
 }
