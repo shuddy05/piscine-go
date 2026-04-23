@@ -1,29 +1,27 @@
-package displayfile
 package main
 
 import (
 	"fmt"
+	"io"
 	"os"
 )
 
 func main() {
-	args := os.Args[1:]
-
-	if len(args) == 0 {
+	if len(os.Args) < 2 {
 		fmt.Println("File name missing")
 		return
 	}
-
-	if len(args) > 1 {
+	if len(os.Args) > 2 {
 		fmt.Println("Too many arguments")
 		return
 	}
 
-	content, err := os.ReadFile(args[0])
+	file, err := os.Open(os.Args[1])
 	if err != nil {
-		fmt.Println(err.Error())
+		fmt.Println(err)
 		return
 	}
+	defer file.Close()
 
-	fmt.Print(string(content))
+	io.Copy(os.Stdout, file)
 }
