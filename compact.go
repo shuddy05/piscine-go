@@ -1,3 +1,5 @@
+package piscine
+
 func Compact(ptr *[]string) int {
 	result := []string{}
 	for _, v := range *ptr {
