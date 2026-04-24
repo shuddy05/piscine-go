@@ -4,8 +4,8 @@ func ShoppingSummaryCounter(str string) map[string]int {
 	result := make(map[string]int)
 	word := ""
 
-	for i := 0; i <= len(str); i++ {
-		if i == len(str) || str[i] == ' ' {
+	for i := 0; i < len(str); i++ {
+		if str[i] == ' ' {
 			if word != "" {
 				result[word]++
 				word = ""
@@ -13,6 +13,11 @@ func ShoppingSummaryCounter(str string) map[string]int {
 		} else {
 			word += string(str[i])
 		}
+	}
+
+	// capture the last word
+	if word != "" {
+		result[word]++
 	}
 
 	return result
