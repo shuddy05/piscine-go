@@ -15,7 +15,6 @@ func ShoppingSummaryCounter(str string) map[string]int {
 		}
 	}
 
-	// capture the last word
 	if word != "" {
 		result[word]++
 	}
