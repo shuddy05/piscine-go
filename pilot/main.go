@@ -1,4 +1,3 @@
-package pilot
 package main
 
 import "fmt"
