@@ -1,41 +1,51 @@
 package piscine
 
 func LoafOfBread(str string) string {
-	result := ""
 	count := 0
-	total := 0
 
-	// count non-space characters
-	for i := 0; i < len(str); i++ {
-		if str[i] != ' ' {
-			total++
+	for _, r := range str {
+		if r != ' ' {
+			count++
 		}
 	}
 
-	if total < 5 {
+	if count == 0 {
+		return "\n"
+	}
+
+	if count < 5 {
 		return "Invalid Output\n"
 	}
 
-	skip := false
+	result := ""
+	word := ""
+	letters := 0
+	i := 0
 
-	for i := 0; i < len(str); i++ {
-		if skip {
-			if str[i] != ' ' {
-				skip = false
-				continue
-			}
-		}
-
+	for i < len(str) {
 		if str[i] != ' ' {
-			count++
+			word += string(str[i])
+			letters++
 		}
 
-		result += string(str[i])
-
-		if count == 5 {
-			count = 0
-			skip = true
+		if letters == 5 {
+			if result != "" {
+				result += " "
+			}
+			result += word
+			word = ""
+			letters = 0
+			i++
 		}
+
+		i++
+	}
+
+	if word != "" {
+		if result != "" {
+			result += " "
+		}
+		result += word
 	}
 
 	return result + "\n"
