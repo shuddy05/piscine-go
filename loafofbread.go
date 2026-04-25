@@ -1,16 +1,38 @@
-func RockAndRoll(n int) string {
-	if n < 0 {
-		return "error: number is negative\n"
+package piscine
+
+func LoafOfBread(str string) string {
+	count := 0
+	result := ""
+	word := ""
+	totalChars := 0
+
+	// Count non-space characters first
+	for _, c := range str {
+		if c != ' ' {
+			totalChars++
+		}
 	}
 
-	switch {
-	case n%2 == 0 && n%3 == 0:
-		return "rock and roll\n"
-	case n%2 == 0:
-		return "rock\n"
-	case n%3 == 0:
-		return "roll\n"
-	default:
-		return "error: non divisible\n"
+	if totalChars < 5 {
+		return "Invalid Output\n"
 	}
+
+	i := 0
+	for i < len(str) {
+		if str[i] != ' ' {
+			word += string(str[i])
+			count++
+		}
+
+		if count == 5 {
+			result += word
+			word = ""
+			count = 0
+			i++ // skip next character
+		}
+
+		i++
+	}
+
+	return result + "\n"
 }
