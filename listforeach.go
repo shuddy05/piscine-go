@@ -1,29 +1,27 @@
 package piscine
 
-func ListForEachIf(l *List, f func(*NodeL), cond func(*NodeL) bool) {
-	current := l.Head
-	for current != nil {
-		if cond(current) {
-			f(current)
-		}
-		current = current.Next
+func ListForEach(l *List, f func(*NodeL)) {
+	it := l.Head
+	for it != nil {
+		f(it)
+		it = it.Next
 	}
 }
 
-func IsPositiveNode(node *NodeL) bool {
+func Add2_node(node *NodeL) {
 	switch node.Data.(type) {
-	case int, float32, float64, byte:
-		return node.Data.(int) > 0
-	default:
-		return false
+	case int:
+		node.Data = node.Data.(int) + 2
+	case string:
+		node.Data = node.Data.(string) + "2"
 	}
 }
 
-func IsAlNode(node *NodeL) bool {
+func Subtract3_node(node *NodeL) {
 	switch node.Data.(type) {
-	case int, float32, float64, byte:
-		return false
-	default:
-		return true
+	case int:
+		node.Data = node.Data.(int) - 3
+	case string:
+		node.Data = node.Data.(string) + "-3"
 	}
 }
