@@ -1,6 +1,6 @@
 package piscine
 
-func BTreeIsBinary(root *TreeNode) bool {
+func BTreeIsBinars(root *TreeNode) bool {
 	return isBST(root, "", "")
 }
 
